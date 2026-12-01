@@ -69,7 +69,7 @@ export const ProductCatalog: React.FC = () => {
         </div>
 
         {/* Quick Filter Tags (Horizontal Scrollable) */}
-        <div className="flex items-center gap-3 overflow-x-auto scrollbar-none touch-pan-x py-0.5">
+        {/* <div className="flex items-center gap-3 overflow-x-auto scrollbar-none touch-pan-x py-0.5">
           <Filter className="w-4 h-4 text-stone-400 shrink-0 ml-1" />
           {availableTags.map((tag) => (
             <button
@@ -85,7 +85,7 @@ export const ProductCatalog: React.FC = () => {
               {tag.label}
             </button>
           ))}
-        </div>
+        </div> */}
       </div>
 
       {/* Product Grid (Smooth scrollable, large cards, extra bottom padding in portrait for floating cart bar) */}

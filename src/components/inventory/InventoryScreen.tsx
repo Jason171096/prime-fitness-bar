@@ -628,107 +628,107 @@ export const InventoryScreen: React.FC = () => {
                     </div>
 
                     {/* Layout Maestro-Detalle Responsivo para POS Táctil */}
-                    <div className="flex-1 flex flex-col lg:flex-row overflow-hidden gap-4">
+                    <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden gap-4">
                       {/* =================================================================== */}
                       {/* COLUMNA IZQUIERDA: LISTA MAESTRO DE RECETAS                         */}
                       {/* =================================================================== */}
                       <div
-                        className={`no-print w-full lg:w-80 xl:w-96 bg-white rounded-2xl border border-stone-200 p-3 flex-col gap-2 overflow-y-auto shrink-0 shadow-sm ${selectedRecipe ? 'hidden lg:flex' : 'flex flex-1 lg:flex-initial'
+                        className={`no-print w-full lg:w-80 xl:w-96 bg-white rounded-2xl border border-stone-200 p-3 flex-col gap-2 h-full min-h-0 shrink-0 shadow-sm ${selectedRecipe ? 'hidden lg:flex' : 'flex flex-1 lg:flex-initial'
                           }`}
                       >
-                        <div className="flex items-center justify-between px-2 py-1">
+                        <div className="flex items-center justify-between px-2 py-1 shrink-0">
                           <span className="text-xs font-black uppercase tracking-wider text-stone-500">
                             Catálogo de Recetas ({filteredRecipes.length})
                           </span>
                         </div>
 
-                        {filteredRecipes.length === 0 ? (
-                          <div className="p-8 text-center text-stone-500 text-xs flex flex-col items-center gap-2">
-                            <Search className="w-6 h-6 text-stone-400" />
-                            <span>No se encontraron recetas con los filtros seleccionados</span>
-                            <button
-                              onClick={() => {
-                                setSearchRecipeQuery('');
-                                setFilterStation('all');
-                                setFilterCategory('all');
-                              }}
-                              className="text-[#4A6B3E] hover:text-[#3d5933] underline mt-1 font-bold cursor-pointer"
-                            >
-                              Restablecer filtros
-                            </button>
-                          </div>
-                        ) : (
-                          filteredRecipes.map((rec) => {
-                            const isSelected = selectedRecipe?.productId === rec.productId;
-                            const stockStatus = getRecipeIngredientsStatus(rec);
-                            const ingredientsCount = (rec.ingredients || rec.baseIngredients || []).length;
-
-                            return (
+                        <div className="overflow-y-auto flex-1 min-h-0 space-y-2.5 pr-1">
+                          {filteredRecipes.length === 0 ? (
+                            <div className="p-8 text-center text-stone-500 text-xs flex flex-col items-center gap-2">
+                              <Search className="w-6 h-6 text-stone-400" />
+                              <span>No se encontraron recetas con los filtros seleccionados</span>
                               <button
-                                key={rec.productId}
-                                onClick={() => setSelectedRecipeProductId(rec.productId)}
-                                className={`p-3 rounded-xl border text-left transition-all active:scale-[0.98] cursor-pointer relative overflow-hidden flex items-center gap-3 ${isSelected
-                                  ? 'bg-[#EBF1E8] border-[#4A6B3E] ring-1 ring-[#4A6B3E]/30 shadow-sm'
-                                  : 'bg-[#FAF6F0]/70 border-stone-200 hover:border-stone-300 hover:bg-[#FAF6F0]'
-                                  }`}
+                                onClick={() => {
+                                  setSearchRecipeQuery('');
+                                  setFilterStation('all');
+                                  setFilterCategory('all');
+                                }}
+                                className="text-[#4A6B3E] hover:text-[#3d5933] underline mt-1 font-bold cursor-pointer"
                               >
-                                {/* Miniatura Editorial */}
-                                <div className="w-14 h-14 rounded-xl overflow-hidden border border-stone-200 bg-white shrink-0">
-                                  <EditorialImage
-                                    src={rec.heroImageUrl}
-                                    alt={rec.productName}
-                                    className="w-full h-full object-cover"
-                                  />
-                                </div>
+                                Restablecer filtros
+                              </button>
+                            </div>
+                          ) : (
+                            filteredRecipes.map((rec) => {
+                              const isSelected = selectedRecipe?.productId === rec.productId;
+                              const stockStatus = getRecipeIngredientsStatus(rec);
+                              const ingredientsCount = (rec.ingredients || rec.baseIngredients || []).length;
 
-                                <div className="flex-1 min-w-0 flex flex-col gap-1.5">
-                                  {/* Cabecera de la tarjeta */}
-                                  <div className="flex items-center justify-between gap-2">
-
-
-                                    {/* Indicador discreto de salud de inventario */}
-                                    <span
-                                      title={
-                                        stockStatus === 'critical'
-                                          ? 'Insumo en nivel crítico'
-                                          : stockStatus === 'warning'
-                                            ? 'Insumo con stock bajo'
-                                            : 'Todos los insumos disponibles'
-                                      }
-                                      className={`w-2.5 h-2.5 rounded-full shrink-0 ${stockStatus === 'critical'
-                                        ? 'bg-red-600 animate-pulse'
-                                        : stockStatus === 'warning'
-                                          ? 'bg-amber-500'
-                                          : 'bg-emerald-600'
-                                        }`}
+                              return (
+                                <button
+                                  key={rec.productId}
+                                  onClick={() => setSelectedRecipeProductId(rec.productId)}
+                                  className={`w-full shrink-0 p-3.5 rounded-xl border text-left transition-all active:scale-[0.98] cursor-pointer relative overflow-hidden flex items-center gap-3 ${isSelected
+                                    ? 'bg-[#4A6B3E]/10 border-[#4A6B3E] ring-1 ring-[#4A6B3E]/30 shadow-sm'
+                                    : 'bg-[#FAF6F0]/70 border-stone-200 hover:border-stone-300 hover:bg-[#FAF6F0]'
+                                    }`}
+                                >
+                                  {/* Miniatura Editorial */}
+                                  <div className="w-14 h-14 shrink-0 rounded-xl overflow-hidden border border-stone-200 bg-white">
+                                    <EditorialImage
+                                      src={rec.heroImageUrl}
+                                      alt={rec.productName}
+                                      className="w-14 h-14 shrink-0 rounded-xl object-cover"
                                     />
                                   </div>
 
-                                  {/* Nombre del Producto */}
-                                  <span
-                                    className={`font-black text-sm leading-snug line-clamp-1 ${isSelected ? 'text-[#3E5C33]' : 'text-stone-900'
-                                      }`}
-                                  >
-                                    {rec.productName}
-                                  </span>
+                                  <div className="flex-1 min-w-0 flex flex-col gap-1.5">
+                                    {/* Cabecera de la tarjeta */}
+                                    <div className="flex items-center justify-between gap-2">
+                                      {/* Indicador discreto de salud de inventario */}
+                                      <span
+                                        title={
+                                          stockStatus === 'critical'
+                                            ? 'Insumo en nivel crítico'
+                                            : stockStatus === 'warning'
+                                              ? 'Insumo con stock bajo'
+                                              : 'Todos los insumos disponibles'
+                                        }
+                                        className={`w-2.5 h-2.5 rounded-full shrink-0 ${stockStatus === 'critical'
+                                          ? 'bg-red-600 animate-pulse'
+                                          : stockStatus === 'warning'
+                                            ? 'bg-amber-500'
+                                            : 'bg-emerald-600'
+                                          }`}
+                                      />
+                                    </div>
 
-                                  {/* Metadatos inferiores */}
-                                  <div className="flex items-center justify-between text-[11px] text-stone-500 font-mono">
-                                    <span className="flex items-center gap-1">
-                                      <Boxes className="w-3 h-3 text-stone-400" />
-                                      <span>{ingredientsCount} insumos</span>
+                                    {/* Nombre del Producto */}
+                                    <span
+                                      className={`font-black text-sm leading-snug line-clamp-1 ${isSelected ? 'text-[#3E5C33]' : 'text-stone-900'
+                                        }`}
+                                    >
+                                      {rec.productName}
                                     </span>
 
-                                    <span className="flex items-center gap-1 text-stone-700 font-bold">
-                                      <Clock className="w-3 h-3 text-[#4A6B3E]" />
-                                      <span>{rec.prepTimeMinutes} min</span>
-                                    </span>
+                                    {/* Metadatos inferiores */}
+                                    <div className="flex items-center justify-between text-[11px] text-stone-500 font-mono">
+                                      <span className="flex items-center gap-1">
+                                        <Boxes className="w-3 h-3 text-stone-400" />
+                                        <span>{ingredientsCount} insumos</span>
+                                      </span>
+
+                                      <span className="flex items-center gap-1 text-stone-700 font-bold">
+                                        <Clock className="w-3 h-3 text-[#4A6B3E]" />
+                                        <span>{rec.prepTimeMinutes} min</span>
+                                      </span>
+                                    </div>
                                   </div>
-                                </div>
-                              </button>
-                            );
-                          })
-                        )}
+                                </button>
+                              );
+                            })
+                          )}
+                        </div>
                       </div>
 
                       {/* =================================================================== */}
