@@ -303,11 +303,10 @@ export const PaymentModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setMethod('cash')}
-                  className={`p-3 rounded-2xl border text-left transition-all active:scale-95 flex flex-col gap-1.5 min-h-[72px] justify-center cursor-pointer ${
-                    method === 'cash'
-                      ? 'bg-[#4A6B3E] border-[#4A6B3E] text-white shadow-md'
-                      : 'bg-[#FAF6F0] border-stone-200 text-stone-700 hover:bg-stone-200/70'
-                  }`}
+                  className={`p-3 rounded-2xl border text-left transition-all active:scale-95 flex flex-col gap-1.5 min-h-[72px] justify-center cursor-pointer ${method === 'cash'
+                    ? 'bg-[#4A6B3E] border-[#4A6B3E] text-white shadow-md'
+                    : 'bg-[#FAF6F0] border-stone-200 text-stone-700 hover:bg-stone-200/70'
+                    }`}
                 >
                   <div className="flex items-center justify-between">
                     <Banknote className="w-5 h-5" />
@@ -325,11 +324,10 @@ export const PaymentModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setMethod('card')}
-                  className={`p-3 rounded-2xl border text-left transition-all active:scale-95 flex flex-col gap-1.5 min-h-[72px] justify-center cursor-pointer ${
-                    method === 'card'
-                      ? 'bg-[#4A6B3E] border-[#4A6B3E] text-white shadow-md'
-                      : 'bg-[#FAF6F0] border-stone-200 text-stone-700 hover:bg-stone-200/70'
-                  }`}
+                  className={`p-3 rounded-2xl border text-left transition-all active:scale-95 flex flex-col gap-1.5 min-h-[72px] justify-center cursor-pointer ${method === 'card'
+                    ? 'bg-[#4A6B3E] border-[#4A6B3E] text-white shadow-md'
+                    : 'bg-[#FAF6F0] border-stone-200 text-stone-700 hover:bg-stone-200/70'
+                    }`}
                 >
                   <div className="flex items-center justify-between">
                     <CreditCard className="w-5 h-5" />
@@ -347,11 +345,10 @@ export const PaymentModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setMethod('gym_account')}
-                  className={`p-3 rounded-2xl border text-left transition-all active:scale-95 flex flex-col gap-1.5 min-h-[72px] justify-center cursor-pointer ${
-                    method === 'gym_account'
-                      ? 'bg-[#4A6B3E] border-[#4A6B3E] text-white shadow-md'
-                      : 'bg-[#FAF6F0] border-stone-200 text-stone-700 hover:bg-stone-200/70'
-                  }`}
+                  className={`p-3 rounded-2xl border text-left transition-all active:scale-95 flex flex-col gap-1.5 min-h-[72px] justify-center cursor-pointer ${method === 'gym_account'
+                    ? 'bg-[#4A6B3E] border-[#4A6B3E] text-white shadow-md'
+                    : 'bg-[#FAF6F0] border-stone-200 text-stone-700 hover:bg-stone-200/70'
+                    }`}
                 >
                   <div className="flex items-center justify-between">
                     <UserCheck className="w-5 h-5" />
@@ -380,11 +377,10 @@ export const PaymentModal: React.FC = () => {
                       setSplitCardAmount(Math.round((grandTotal - Math.floor(grandTotal / 2)) * 100) / 100);
                     }
                   }}
-                  className={`p-3 rounded-2xl border text-left transition-all active:scale-95 flex flex-col gap-1.5 min-h-[72px] justify-center cursor-pointer ${
-                    method === 'split'
-                      ? 'bg-[#4A6B3E] border-[#4A6B3E] text-white shadow-md'
-                      : 'bg-[#FAF6F0] border-stone-200 text-stone-700 hover:bg-stone-200/70'
-                  }`}
+                  className={`p-3 rounded-2xl border text-left transition-all active:scale-95 flex flex-col gap-1.5 min-h-[72px] justify-center cursor-pointer ${method === 'split'
+                    ? 'bg-[#4A6B3E] border-[#4A6B3E] text-white shadow-md'
+                    : 'bg-[#FAF6F0] border-stone-200 text-stone-700 hover:bg-stone-200/70'
+                    }`}
                 >
                   <div className="flex items-center justify-between">
                     <SplitIcon className="w-5 h-5" />
@@ -418,11 +414,10 @@ export const PaymentModal: React.FC = () => {
                       key={preset.label}
                       type="button"
                       onClick={() => setCashInput(preset.value.toFixed(2))}
-                      className={`h-11 rounded-xl text-xs font-mono font-bold border transition-all active:scale-95 flex items-center justify-center cursor-pointer ${
-                        parseFloat(cashInput) === preset.value
-                          ? 'bg-[#4A6B3E] text-white border-[#4A6B3E] shadow-sm font-black'
-                          : 'bg-[#FAF6F0] text-stone-700 border-stone-200 hover:bg-stone-200/70'
-                      }`}
+                      className={`h-11 rounded-xl text-xs font-mono font-bold border transition-all active:scale-95 flex items-center justify-center cursor-pointer ${parseFloat(cashInput) === preset.value
+                        ? 'bg-[#4A6B3E] text-white border-[#4A6B3E] shadow-sm font-black'
+                        : 'bg-[#FAF6F0] text-stone-700 border-stone-200 hover:bg-stone-200/70'
+                        }`}
                     >
                       {preset.label}
                     </button>
@@ -446,11 +441,10 @@ export const PaymentModal: React.FC = () => {
 
                   {/* Panel de Vuelto / Faltante */}
                   <div
-                    className={`sm:col-span-6 h-14 px-4 rounded-xl border flex items-center justify-between ${
-                      isCashSufficient
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                        : 'bg-red-50 border-red-200 text-red-700'
-                    }`}
+                    className={`sm:col-span-6 h-14 px-4 rounded-xl border flex items-center justify-between ${isCashSufficient
+                      ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                      : 'bg-red-50 border-red-200 text-red-700'
+                      }`}
                   >
                     <div>
                       <span className="text-[10px] font-black uppercase tracking-wider block">
@@ -483,13 +477,12 @@ export const PaymentModal: React.FC = () => {
                               handleKeypadPress(key);
                             }
                           }}
-                          className={`h-11 rounded-xl font-mono text-sm font-black transition-all active:scale-95 flex items-center justify-center border cursor-pointer ${
-                            isSpecial
-                              ? 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100'
-                              : isPreset
+                          className={`h-11 rounded-xl font-mono text-sm font-black transition-all active:scale-95 flex items-center justify-center border cursor-pointer ${isSpecial
+                            ? 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100'
+                            : isPreset
                               ? 'bg-[#4A6B3E]/10 text-[#4A6B3E] border-[#4A6B3E]/25 hover:bg-[#4A6B3E]/20'
                               : 'bg-[#FAF6F0] text-stone-900 border-stone-200 hover:bg-stone-200/70'
-                          }`}
+                            }`}
                         >
                           {key === 'DEL' ? <Delete className="w-4 h-4" /> : key}
                         </button>
@@ -585,11 +578,10 @@ export const PaymentModal: React.FC = () => {
                         key={m.id}
                         type="button"
                         onClick={() => setSelectedMember(m)}
-                        className={`p-2.5 rounded-xl border text-left transition-all active:scale-95 flex items-center justify-between cursor-pointer ${
-                          isSelected
-                            ? 'bg-[#4A6B3E]/10 border-2 border-[#4A6B3E] shadow-sm'
-                            : 'bg-[#FAF6F0] border-stone-200 hover:bg-stone-200/60'
-                        }`}
+                        className={`p-2.5 rounded-xl border text-left transition-all active:scale-95 flex items-center justify-between cursor-pointer ${isSelected
+                          ? 'bg-[#4A6B3E]/10 border-2 border-[#4A6B3E] shadow-sm'
+                          : 'bg-[#FAF6F0] border-stone-200 hover:bg-stone-200/60'
+                          }`}
                       >
                         <div className="flex items-center gap-2.5">
                           <img
@@ -606,9 +598,8 @@ export const PaymentModal: React.FC = () => {
                         </div>
                         <div className="text-right">
                           <span
-                            className={`text-xs font-mono font-black block ${
-                              canAfford ? 'text-emerald-700' : 'text-red-700'
-                            }`}
+                            className={`text-xs font-mono font-black block ${canAfford ? 'text-emerald-700' : 'text-red-700'
+                              }`}
                           >
                             ${m.balance.toFixed(2)}
                           </span>
@@ -622,11 +613,10 @@ export const PaymentModal: React.FC = () => {
                 {/* Banner de Validación de Saldo */}
                 {selectedMember ? (
                   <div
-                    className={`p-3 rounded-xl border flex items-center justify-between ${
-                      selectedMember.balance >= grandTotal
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                        : 'bg-red-50 border-red-200 text-red-700'
-                    }`}
+                    className={`p-3 rounded-xl border flex items-center justify-between ${selectedMember.balance >= grandTotal
+                      ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                      : 'bg-red-50 border-red-200 text-red-700'
+                      }`}
                   >
                     <div className="flex items-center gap-2.5">
                       {selectedMember.balance >= grandTotal ? (
@@ -641,11 +631,11 @@ export const PaymentModal: React.FC = () => {
                         <span className="text-[11px] opacity-85">
                           {selectedMember.balance >= grandTotal
                             ? `Saldo suficiente ($${selectedMember.balance.toFixed(2)}). Restarán $${(
-                                selectedMember.balance - grandTotal
-                              ).toFixed(2)} tras el cobro.`
+                              selectedMember.balance - grandTotal
+                            ).toFixed(2)} tras el cobro.`
                             : `Saldo insuficiente ($${selectedMember.balance.toFixed(2)}). Faltan $${(
-                                grandTotal - selectedMember.balance
-                              ).toFixed(2)} (Utiliza cobro dividido).`}
+                              grandTotal - selectedMember.balance
+                            ).toFixed(2)} (Utiliza cobro dividido).`}
                         </span>
                       </div>
                     </div>
@@ -671,11 +661,10 @@ export const PaymentModal: React.FC = () => {
 
                 {/* Estado de Cobertura */}
                 <div
-                  className={`p-3 rounded-xl border flex items-center justify-between ${
-                    isSplitFullyCovered
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                      : 'bg-amber-50 border-amber-200 text-amber-800'
-                  }`}
+                  className={`p-3 rounded-xl border flex items-center justify-between ${isSplitFullyCovered
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                    : 'bg-amber-50 border-amber-200 text-amber-800'
+                    }`}
                 >
                   <div>
                     <span className="text-xs font-black block">
@@ -685,8 +674,8 @@ export const PaymentModal: React.FC = () => {
                       {isSplitFullyCovered
                         ? 'La suma de las partes coincide exactamente con el total.'
                         : remainingSplit > 0
-                        ? `Faltan $${remainingSplit.toFixed(2)} por asignar.`
-                        : `Exceso de $${Math.abs(remainingSplit).toFixed(2)} asignado.`}
+                          ? `Faltan $${remainingSplit.toFixed(2)} por asignar.`
+                          : `Exceso de $${Math.abs(remainingSplit).toFixed(2)} asignado.`}
                     </span>
                   </div>
                   <div className="text-right">
@@ -786,70 +775,7 @@ export const PaymentModal: React.FC = () => {
 
           {/* Columna Derecha: Propinas, Hardware & Resumen Financiero Final (5 cols) */}
           <div className="lg:col-span-5 flex flex-col gap-4">
-            {/* Panel de Propinas Sugeridas */}
-            <div className="p-4 rounded-2xl bg-white border border-stone-200 shadow-sm flex flex-col gap-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-black uppercase text-stone-700 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#4A6B3E]" />
-                  Propina para el Personal de Barra
-                </span>
-                <span className="text-xs font-mono font-bold text-[#4A6B3E]">+${tipAmount.toFixed(2)}</span>
-              </div>
 
-              {/* Botones de Porcentaje Táctil */}
-              <div className="grid grid-cols-5 gap-1.5">
-                {[0, 10, 15, 20].map((pct) => (
-                  <button
-                    key={pct}
-                    type="button"
-                    onClick={() => {
-                      setIsCustomTipActive(false);
-                      setTipPercent(pct);
-                    }}
-                    className={`h-11 rounded-xl text-xs font-mono font-bold transition-all active:scale-95 border flex flex-col items-center justify-center cursor-pointer ${
-                      !isCustomTipActive && tipPercent === pct
-                        ? 'bg-[#4A6B3E] text-white border-[#4A6B3E] font-black shadow-sm'
-                        : 'bg-[#FAF6F0] text-stone-700 border-stone-200 hover:bg-stone-200/70'
-                    }`}
-                  >
-                    <span>{pct === 0 ? '0%' : `${pct}%`}</span>
-                    {pct > 0 && (
-                      <span className="text-[9px] opacity-80 font-mono">
-                        ${((baseOrderTotal * pct) / 100).toFixed(1)}
-                      </span>
-                    )}
-                  </button>
-                ))}
-
-                <button
-                  type="button"
-                  onClick={() => setIsCustomTipActive(true)}
-                  className={`h-11 rounded-xl text-xs font-mono font-bold transition-all active:scale-95 border flex items-center justify-center cursor-pointer ${
-                    isCustomTipActive
-                      ? 'bg-[#4A6B3E] text-white border-[#4A6B3E] font-black shadow-sm'
-                      : 'bg-[#FAF6F0] text-stone-700 border-stone-200 hover:bg-stone-200/70'
-                  }`}
-                >
-                  Libre
-                </button>
-              </div>
-
-              {/* Input de Propina Libre */}
-              {isCustomTipActive && (
-                <div className="relative mt-1">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500 font-mono text-xs">$</span>
-                  <input
-                    type="number"
-                    step="0.5"
-                    value={customTipInput}
-                    onChange={(e) => setCustomTipInput(e.target.value)}
-                    placeholder="Ingresa monto de propina libre..."
-                    className="w-full h-10 pl-7 pr-3 rounded-xl bg-[#FAF6F0] border border-[#4A6B3E] text-stone-900 font-mono text-sm focus:outline-none focus:bg-white"
-                    autoFocus
-                  />
-                </div>
-              )}
-            </div>
 
             {/* Opciones de Integración Hardware */}
             <div className="p-4 rounded-2xl bg-white border border-stone-200 shadow-sm space-y-2.5">
@@ -923,10 +849,10 @@ export const PaymentModal: React.FC = () => {
                     {method === 'cash'
                       ? 'Efectivo'
                       : method === 'card'
-                      ? 'Tarjeta'
-                      : method === 'gym_account'
-                      ? 'Saldo Socio'
-                      : 'Mixto'}
+                        ? 'Tarjeta'
+                        : method === 'gym_account'
+                          ? 'Saldo Socio'
+                          : 'Mixto'}
                   </span>
                 </div>
 
