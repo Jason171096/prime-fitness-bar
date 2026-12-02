@@ -175,7 +175,7 @@ prime-fitness-bar/
 
 #### Módulo Caja / Cobro (`src/components/billing/`)
 - `src/components/billing/BillingView.tsx`: Vista operativa de doble panel para caja (bandeja filtrable de comandas pendientes a la izquierda y desglose nutricional/productos con pre-cuenta, cajón y anulación a la derecha), con sub-header editorial unificado (`px-6 py-3 bg-white border-b border-stone-200`) debajo de `Header.tsx`.
-- `src/components/billing/PaymentModal.tsx`: Modal avanzado de liquidación con propinas sugeridas/libres, teclado numérico táctil para efectivo, código de autorización TPV, débito a monedero de socio, cobro mixto (`split`) y switches de hardware.
+- `src/components/billing/PaymentModal.tsx`: Modal avanzado de liquidación con propinas sugeridas/libres, teclado numérico táctil para efectivo, código de autorización TPV y switches de hardware (los botones de selector para monedero de socio `gym_account` y cobro mixto `split` permanecen ocultos en la UI, conservando su lógica subyacente).
 
 #### Módulo Cierre de Caja / Arqueo (`src/components/closure/`)
 - `src/components/closure/CashClosureView.tsx`: Vista de cierre de turno con sub-header editorial unificado (`px-6 py-3 bg-white border-b border-stone-200`, icono `Scale` en `w-10 h-10`, estado del turno y controles de movimiento/cajón/corte), KPIs por método de pago, balance neto teórico, efectivo en gaveta, feed auditable de ventas, notas de cierre e historial de reportes.
@@ -897,11 +897,11 @@ Existen **dos flujos operativos** implementados en el repositorio para liquidar 
    - En el panel de detalle derecho puede: reimprimir pre-cuenta (`handlePrintPreReceipt` → `window.posHardware.printReceipt`), abrir manualmente el cajón (`handleOpenCashDrawer` → `window.posHardware.openCashDrawer`), cancelar la orden (`cancelOrder`, cambiando `status` a `'cancelled'`) o pulsar **Liquidar Orden** (`openPaymentModal`).
 3. **Captura del pago (`PaymentModal.tsx`):**
    - Permite elegir propina (`0%`, `10%`, `15%`, `20%` o monto libre), recalculando `grandTotal = baseOrderTotal + tipAmount`.
-   - Soporta 4 modalidades de pago (`BillingPaymentMethod`):
+   - En el selector de UI muestra 2 modalidades visibles (`cash` y `card` en cuadrícula `grid-cols-2`), mientras que `gym_account` (*Cuenta Socio*) y `split` (*Cobro Mixto*) están ocultas en el selector pero conservan su lógica y tipos (`BillingPaymentMethod`):
      - `cash`: teclado numérico táctil, denominaciones rápidas y cálculo de cambio (`cashChange = cashGiven - grandTotal`).
      - `card`: datáfono EMV/NFC y campo `authCode` (`AUTH-xxxxxx` autogenerado/editable).
-     - `gym_account`: búsqueda de socio en `usePOSStore.members` y validación `selectedMember.balance >= grandTotal`.
-     - `split`: distribución fraccionada entre `gym_account`, `cash` y `card` (`SplitPaymentDetail[]`), validando que la suma cubra `grandTotal` con tolerancia `< 0.01` y saldo suficiente si se usa monedero.
+     - `gym_account` *(oculto en UI)*: búsqueda de socio en `usePOSStore.members` y validación `selectedMember.balance >= grandTotal`.
+     - `split` *(oculto en UI)*: distribución fraccionada entre `gym_account`, `cash` y `card` (`SplitPaymentDetail[]`), validando que la suma cubra `grandTotal` con tolerancia `< 0.01` y saldo suficiente si se usa monedero.
    - Permite activar/desactivar `autoOpenDrawer` y `autoPrintReceipt`.
 4. **Liquidación atómica (`billingStore.settlePayment`):**
    - Verifica que `targetOrder.status === 'pending_payment'`.
